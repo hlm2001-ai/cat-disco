@@ -111,6 +111,7 @@ button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
  background:radial-gradient(closest-side,var(--pc,rgba(255,255,255,.7)),transparent);mix-blend-mode:screen}
 .shadow{position:absolute;bottom:-2%;left:50%;width:80%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent)}
 .dz{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;transform-style:preserve-3d}
+.dz>canvas.fade{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
 .dz>canvas.body{position:absolute;left:0;width:100%;height:100%;filter:drop-shadow(8px 14px 10px rgba(0,0,0,.55))}
 .dz>img.body{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1.5px var(--rim,rgba(255,255,255,.7))) drop-shadow(0 0 12px var(--rim,rgba(255,255,255,.25))) drop-shadow(8px 14px 10px rgba(0,0,0,.55))}
 .part{position:absolute;will-change:transform}
@@ -164,11 +165,11 @@ button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 {
 /* ---------- cat data ---------- */
 const CATS=[
- {id:'omani', name:'خميس',   tag:'يرزف بالعصا',        w:312,h:640,size:1.05,kind:'razfa', part:{n:'arm',x:.0615,y:.4781,w:.1845,h:.5304,px:.4957,py:.09}},
+ {id:'omani', name:'خميس',   tag:'يلوّح ويرزف',        w:360,h:646,size:1.2,video:'khamis.mp4',foot:0,fade:1, moves:['sway']},
  {id:'queen', name:'الملكة', tag:'تصفق من عرشها',      w:529,h:640,size:1.32,kind:'queen', part:{n:'paw',x:.6215,y:.4532,w:.1771,h:.087,px:.0915,py:.5055}},
- {id:'green', name:'موزة',   tag:'رقصة النعاشات',      w:360,h:512,size:2.0,video:'moza.mp4',foot:.13, moves:['twirl','sway','pulse','lean','tiptoe']},
+ {id:'green', name:'موزة',   tag:'رقصة النعاشات',      w:360,h:512,size:1.75,video:'moza.mp4',foot:.13, moves:['twirl','sway','pulse','lean','tiptoe']},
  {id:'shades',name:'فطوم',  tag:'هز راس ونطّ',         w:550,h:640,size:.95, moves:['headbang','shimmy','bounce','jump','twist']},
- {id:'suit',  name:'المدير', tag:'خطوات واثقة',         w:320,h:640,size:1.0, moves:['groove','slide','bounce','lean','twist']},
+ {id:'suit',  name:'المدير', tag:'خطوات واثقة',         w:360,h:506,size:1.45,video:'almudeer.mp4',foot:.07, moves:['groove']},
  {id:'rose',  name:'سالم',  tag:'يتمايل بالوردة',      w:469,h:640,size:.95, moves:['sway','bounce','spin','lean']},
  {id:'tutu',  name:'عويشة',tag:'دوران على أطراف أصابعها',w:439,h:550,size:.88, moves:['tiptoe','spin','jump','twirl']},
  {id:'blue',  name:'زوينة',tag:'دوران الأميرات',      w:615,h:640,size:1.0, moves:['twirl','spin','sway','bounce']},
@@ -268,7 +269,7 @@ function buildCats(){
   let parts='';
   if(c.part)parts=`<div class="part" style="left:${c.part.x*100}%;top:${c.part.y*100}%;width:${c.part.w*100}%;height:${c.part.h*100}%;transform-origin:${c.part.px*100}% ${c.part.py*100}%"><img src="cats/${c.id}_${c.part.n}.webp" alt=""></div>`;
   const cone=document.createElement('div');cone.className='cone';$('#cones').appendChild(cone);
-  const bodyHTML=c.video?`<canvas class="body" width="${c.w}" height="${c.h}" style="top:${c.foot*100}%" aria-label="${c.name}"></canvas>`:`<img class="body" src="cats/${c.id}.webp" alt="${c.name}">`;
+  const bodyHTML=c.video?`<canvas class="body${c.fade?' fade':''}" width="${c.w}" height="${c.h}" style="top:${c.foot*100}%" aria-label="${c.name}"></canvas>`:`<img class="body" src="cats/${c.id}.webp" alt="${c.name}">`;
   el.innerHTML=`<div class="pool"></div><div class="shadow"></div><div class="dz">${bodyHTML}${parts}${c.kind=='queen'?crownSVG:''}</div>`;
   box.appendChild(el);
   const vk=c.video?keyer(el.querySelector('canvas.body'),'cats/'+c.video):null;
